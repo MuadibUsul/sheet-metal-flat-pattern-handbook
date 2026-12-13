@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://muadibusul.github.io/sheet-metal-flat-pattern-handbook/sitemap.xml

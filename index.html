@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sheet Metal Flat Pattern &amp; HVAC Insulation Jacketing Reference | 钣金展开与管道保温放样几何手册</title>
+  <meta name="description" content="Open engineering formulas, triangulation derivations, and R12 DXF CUT/BEND/ROLL layer specifications for sheet metal unfolding, mitered elbows, tees, reducers, and square-to-round transitions.">
+  <link rel="canonical" href="https://muadibusul.github.io/sheet-metal-flat-pattern-handbook/">
+  <style>
+    :root{--bg:#f6f8fb;--card:#ffffff;--ink:#0d1b2a;--sub:#415a77;--brand:#0057d9;--line:#dce4ef}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+    main{max-width:960px;margin:0 auto;padding:40px 20px 72px}
+    header{background:#09192f;color:#fff;padding:44px 20px}
+    .wrap{max-width:960px;margin:0 auto}
+    .kicker{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(0,176,255,.18);color:#7ad7ff;font-size:12px;font-weight:700;letter-spacing:.04em}
+    h1{margin:12px 0 10px;font-size:clamp(1.6rem,3.2vw,2.35rem);line-height:1.25}
+    header p{margin:0;color:#c7d6ea;max-width:760px}
+    .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+    .btn{display:inline-block;padding:10px 18px;border-radius:8px;background:var(--brand);color:#fff;text-decoration:none;font-weight:700}
+    .btn.alt{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28)}
+    section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:20px}
+    h2{margin:0 0 12px;font-size:1.25rem;color:#09192f}
+    h3{margin:18px 0 8px;font-size:1.05rem}
+    table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+    th,td{border:1px solid var(--line);padding:10px 12px;text-align:left}
+    th{background:#f0f4fa}
+    code{background:#eef3fa;padding:2px 6px;border-radius:4px;font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+    .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+    ul{padding-left:20px;margin:8px 0}
+    li{margin-bottom:6px}
+    a{color:var(--brand)}
+    footer{text-align:center;color:var(--sub);font-size:13px;margin-top:32px}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Sheet Metal Flat Pattern & HVAC Insulation Jacketing Engineering Reference",
+    "description": "Geometric unfolding formulas and CAD/CAM DXF R12 layer standards for mitered elbows, pipe tees, eccentric reducers, and square-to-round transitions.",
+    "author": {"@type": "Organization", "name": "SheetMetal OS Engineering"},
+    "about": ["Sheet Metal Unfolding", "HVAC Ductwork", "Pipe Insulation Jacketing", "DXF Flat Pattern"]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <span class="kicker">OPEN ENGINEERING REFERENCE · 钣金展开与保温放样技术规范</span>
+      <h1>Sheet Metal Flat Pattern &amp; HVAC Jacketing Handbook<br>钣金几何展开公式与 1:1 DXF 下料图层手册</h1>
+      <p>面向管道保温外护、白铁通风（HVAC）与激光/等离子下料车间的公开几何放样速查手册，涵盖虾米弯头、三通马蹄口、偏心大小头、天方地圆实长线推导及 CNC DXF 分层标准。</p>
+      <div class="cta-row">
+        <a class="btn" href="https://sheetos.cn/">士恒钣金中文官网 (sheetos.cn) →</a>
+        <a class="btn alt" href="https://sushiheng.com/">SheetMetal OS North America (sushiheng.com) →</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section>
+      <h2>1. 激光与等离子切割 1:1 R12 DXF 图层规范 (CAD/CAM Layer Standard)</h2>
+      <p>钣金展开图导入柏楚 CypCut、Hypertherm ProNest 或 AutoCAD 时，必须将切割闭合轮廓与折弯/滚圆辅助线严格分置不同图层，防止内部折弯素线被激光切穿：</p>
+      <table>
+        <thead>
+          <tr><th>图层名 (Layer)</th><th>几何含义</th><th>数控设备动作建议</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>CUT</code></td><td>外轮廓下料线与内部开孔闭合线</td><td>实线穿透切割（开启割缝补偿与引入引出线）</td></tr>
+          <tr><td><code>BEND</code></td><td>天方地圆放射折弯线、排盒四面折弯边</td><td>仅划线打标或折弯机参考，严禁穿透切割</td></tr>
+          <tr><td><code>ROLL</code></td><td>卷板机滚圆轴向基准线</td><td>车间滚圆方向参考线</td></tr>
+          <tr><td><code>CENTER</code></td><td>四等分对中标记与站号刻度</td><td>组对定位参考</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>2. 高频工程构件展开计算与在线参数示例（中文国标公制版 · sheetos.cn）</h2>
+      <p>以下构件均支持在 <a href="https://sheetos.cn/">士恒钣金App（SheetMetal OS）</a>（支持 <a href="https://sheetos.cn/download/android/">Android 手机版</a> 与 <a href="https://sheetos.cn/download/windows/">Windows 电脑版</a>）中本机纯离线计算并导出 1:1 DXF 与 PDF 作业单：</p>
+      <div class="grid2">
+        <div>
+          <h3>弯头与三通相贯类</h3>
+          <ul>
+            <li><a href="https://sheetos.cn/tools/elbow/">90° 虾米弯头展开计算（分节素线与防涨口）</a></li>
+            <li><a href="https://sheetos.cn/tools/arbitrary-elbow/">任意角弯头展开计算（45°/60° 非标角度）</a></li>
+            <li><a href="https://sheetos.cn/tools/angle-door-elbow/">角门弯头展开计算（尖内角 2 心/3 心）</a></li>
+            <li><a href="https://sheetos.cn/tools/cold-90-12/">保冷直角弯头 12 份 / 16 份多节下料</a></li>
+            <li><a href="https://sheetos.cn/tools/tee/">等径 / 异径 / 偏心三通马蹄口与开孔放样</a></li>
+            <li><a href="https://sheetos.cn/tools/oblique-tee/">万能斜三通（脊高与窝里高）展开计算</a></li>
+            <li><a href="https://sheetos.cn/tools/pipe-miter/">圆管斜接平面（马蹄口正弦曲线）</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>变径、天方地圆、封头与盒件类</h3>
+          <ul>
+            <li><a href="https://sheetos.cn/tools/reducer/">正心 / 偏心万能大小头展开</a></li>
+            <li><a href="https://sheetos.cn/tools/eccentric-reducer/">偏心大小头三角形法实长线放样</a></li>
+            <li><a href="https://sheetos.cn/tools/square-to-round/">正心天方地圆（方转圆过渡节）放样</a></li>
+            <li><a href="https://sheetos.cn/tools/eccentric-square-to-round/">偏心天方地圆单侧/双向偏心展开</a></li>
+            <li><a href="https://sheetos.cn/tools/dome-head/">橘瓣式封头分片与打孔下料</a> · <a href="https://sheetos.cn/tools/dome-cap/">罐顶球缺展开</a></li>
+            <li><a href="https://sheetos.cn/tools/valve-box/">上方下圆可拆卸阀门保温盒展开</a> · <a href="https://sheetos.cn/tools/lug-box/">吊耳盒展开</a></li>
+            <li><a href="https://sheetos.cn/tools/square-bucket/">排盒（方桶）四面折弯与豁口</a> · <a href="https://sheetos.cn/tools/variable-plate/">可变平板展开</a></li>
+          </ul>
+        </div>
+      </div>
+      <p>现场实操读图指南：<a href="https://sheetos.cn/guides/elbow-layout-reading/">《弯头展开图怎么看：分节、素线与每站下料高》</a> · <a href="https://sheetos.cn/guides/tee-inputs/">《三通放样需要哪些尺寸：主管、支管、三通长和搭接》</a> · <a href="https://sheetos.cn/tools/">查看全部 20 种构件工具库 →</a></p>
+    </section>
+
+    <section>
+      <h2>3. North American Imperial HVAC &amp; Pipe Insulation Jacketing Reference (sushiheng.com)</h2>
+      <p><a href="https://sushiheng.com/">SheetMetal OS (North American Edition)</a> supports native <code>1/16"</code> fractional inch input, ASTM/ASME NPS pipe schedules (<code>1/2"</code>–<code>36"</code>), aluminum jacketing gauges (<code>0.016"</code>–<code>0.040"</code>), galvanized gauges (<code>26 GA</code>–<code>16 GA</code>), and <code>G20</code> CNC nesting output:</p>
+      <ul>
+        <li><a href="https://sushiheng.com/tools/elbow/">90° Mitered Elbow Gore Layout Calculator (Throat, Heel &amp; Side Lap)</a></li>
+        <li><a href="https://sushiheng.com/tools/arbitrary-elbow/">Arbitrary-Angle Elbow Flat Pattern Unfolder</a></li>
+        <li><a href="https://sushiheng.com/tools/tee/">Pipe Tee Saddle &amp; Main Pipe Cutout Pattern</a> &amp; <a href="https://sushiheng.com/tools/oblique-tee/">Lateral / Oblique Tee</a></li>
+        <li><a href="https://sushiheng.com/tools/reducer/">Concentric &amp; Eccentric Reducer Flat Pattern</a></li>
+        <li><a href="https://sushiheng.com/tools/square-to-round/">Square-to-Round Transition Triangulation</a> &amp; <a href="https://sushiheng.com/tools/eccentric-square-to-round/">Eccentric Square-to-Round</a></li>
+        <li><a href="https://sushiheng.com/tools/dome-head/">Gored Vessel Dome Head</a> &amp; <a href="https://sushiheng.com/tools/valve-box/">Removable Valve Insulation Box</a></li>
+        <li><a href="https://sushiheng.com/download/">Download SheetMetal OS for Windows &amp; Mobile</a> · <a href="https://sushiheng.com/pricing/">Plans &amp; Pro Lifetime License</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      Open Sheet Metal Unfolding Reference · Maintained by <a href="https://github.com/MuadibUsul/sheet-metal-flat-pattern-handbook">SheetMetal OS Engineering</a> (CC BY 4.0)
+    </footer>
+  </main>
+</body>
+</html>
